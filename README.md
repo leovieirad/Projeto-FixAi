@@ -1,71 +1,146 @@
-# FixAi
+# 📌 FixAi
 
-PT/EN
+## 🌐 Sobre o Projeto (About the Project)
+Esse é um projeto de **Assistente de Estudos com IA** desenvolvido utilizando: **React**, **TypeScript**, **Python** e **Django**. O objetivo é transformar o material de estudo do usuário em resumo, flashcards e quiz, para fixar o conteúdo de verdade em vez de só ler de novo. O projeto está em desenvolvimento, sendo construído em etapas.
 
-Assistente de estudos com IA feito com React, TypeScript e Django.
+> This is an **AI Study Assistant** project built using: **React**, **TypeScript**, **Python**, and **Django**. The goal is to turn the user's study material into summaries, flashcards, and quizzes, so the content truly sticks instead of just being read again. The project is under development, being built in stages.
 
-Estou construindo o FixAi como um produto completo: cadastro e login, materiais de estudo guardados por usuário e, a partir deles, resumo, flashcards, quiz e perguntas respondidas com base no próprio material. A ideia é fixar o conteúdo de verdade, não só ler de novo.
+---
 
-## O que tem hoje
+## 📋 Funcionalidades (Features)
 
-- Base do projeto com front-end e back-end separados
-- Tela inicial responsiva mostrando o estado da API
-- Endpoint de saúde da API em `/api/health/`
-- Configuração por variáveis de ambiente, sem segredo no código
+- **Cadastro e Login de Usuário**
+  Sistema de autenticação para acesso aos materiais pessoais.
 
-## Estrutura
+- **Materiais de Estudo**
+  Criação, edição e exclusão de materiais guardados por usuário.
 
-```text
-frontend/   Interface em React + TypeScript (Vite)
-  src/pages/       Telas do produto
-  src/components/  Componentes reutilizáveis
-  src/services/    Conversa com a API
-  src/styles/      Estilos globais
-backend/    API em Django + Django REST Framework
-  config/          Configurações e rotas principais
-  apps/            Cada app cuida de uma parte do produto
-docker-compose.yml  Sobe front, back e PostgreSQL juntos
-```
+- **Resumo com IA**
+  Resumo gerado a partir do material enviado.
 
-## Como rodar com Docker
+- **Flashcards**
+  Cartões de revisão criados a partir do conteúdo, com revisão espaçada.
 
-```bash
-cp .env.example .env
-docker compose up --build
-```
+- **Quiz com Correção Explicada**
+  Perguntas geradas do material, com explicação de cada resposta.
 
-Front em `http://localhost:5173` e API em `http://localhost:8000`.
+- **Perguntas sobre o Material**
+  Respostas com base no próprio conteúdo enviado pelo usuário.
 
-## Como rodar sem Docker
+- **Visual Responsivo**
+  Funciona bem em desktop e dispositivos móveis.
 
-Back-end (usa SQLite local quando não há variáveis do PostgreSQL):
+> **User Registration and Login**
+> Authentication system for accessing personal materials.
 
-```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp ../.env.example ../.env
-python manage.py migrate
-python manage.py runserver
-```
+> **Study Materials**
+> Creation, editing, and deletion of materials saved per user.
 
-Front-end, em outro terminal:
+> **AI Summary**
+> Summary generated from the submitted material.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+> **Flashcards**
+> Review cards created from the content, with spaced repetition.
 
-## Segurança
+> **Quiz with Explained Answers**
+> Questions generated from the material, with an explanation for each answer.
 
-Nenhum segredo fica no código: chave do Django, senha do banco e chave da IA vêm do arquivo `.env`, que fica fora do GitHub pelo `.gitignore`. O `.env.example` mostra só os nomes das variáveis, com valores fictícios.
+> **Questions About the Material**
+> Answers based on the content submitted by the user.
 
-> ## FixAi
->
-> AI study assistant built with React, TypeScript and Django.
->
-> I am building FixAi as a complete product: sign-up and login, study materials saved per user and, from them, summaries, flashcards, quizzes and questions answered from the material itself. The point is to truly retain the content, not just read it again.
->
-> Run it with Docker (`docker compose up --build`) or locally with the commands above. No secrets live in the code: everything sensitive comes from a local `.env` file kept out of GitHub.
+> **Responsive Layout**
+> Works well on desktop and mobile devices.
+
+---
+
+## 🛠️ Tecnologias Utilizadas (Technologies Used)
+
+- **React**: interface do produto.
+- **TypeScript**: tipagem e organização do front-end.
+- **Python**: lógica principal do back-end.
+- **Django**: usuários, materiais e regras do produto.
+- **Django REST Framework**: API entre o front-end e o back-end.
+- **PostgreSQL**: banco de dados.
+- **Docker**: sobe front-end, back-end e banco juntos.
+
+> **React**: product interface.
+> **TypeScript**: typing and organization of the front-end.
+> **Python**: main back-end logic.
+> **Django**: users, materials, and product rules.
+> **Django REST Framework**: API between the front-end and the back-end.
+> **PostgreSQL**: database.
+> **Docker**: runs the front-end, back-end, and database together.
+
+---
+
+## 🎨 Design do Projeto (Project Design)
+
+A interface do FixAi segue um estilo calmo e limpo, pensado para estudo: telas com um foco por vez, leitura confortável e navegação simples, funcionando bem no celular e no desktop.
+
+> The FixAi interface follows a calm and clean style, designed for studying: screens with one focus at a time, comfortable reading, and simple navigation, working well on mobile and desktop.
+
+---
+
+## 📥 Como Baixar e Executar o Projeto (How to Download and Run the Project)
+
+### Português
+
+#### Pré-requisitos
+- **Git** instalado (para clonar o repositório)
+- **Docker** instalado (para subir o projeto completo)
+
+#### Passos para executar:
+
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/leovieirad/Projeto-FixAi.git
+   cd Projeto-FixAi
+   ```
+
+2. **Crie o arquivo de configuração:**
+   ```bash
+   cp .env.example .env
+   ```
+   Troque os valores de exemplo pelos seus no arquivo `.env`.
+
+3. **Suba o projeto:**
+   ```bash
+   docker compose up --build
+   ```
+
+4. **Acesse a aplicação:**
+   Abra seu navegador e vá para `http://localhost:5173/`
+
+Sem Docker, dá para rodar cada parte separada: no back-end, `pip install -r requirements.txt` e `python manage.py runserver` dentro de `backend/`; no front-end, `npm install` e `npm run dev` dentro de `frontend/`.
+
+---
+
+### English
+
+#### Prerequisites
+- **Git** installed (to clone the repository)
+- **Docker** installed (to run the complete project)
+
+#### Steps to run:
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/leovieirad/Projeto-FixAi.git
+   cd Projeto-FixAi
+   ```
+
+2. **Create the configuration file:**
+   ```bash
+   cp .env.example .env
+   ```
+   Replace the example values with your own in the `.env` file.
+
+3. **Start the project:**
+   ```bash
+   docker compose up --build
+   ```
+
+4. **Access the application:**
+   Open your browser and go to `http://localhost:5173/`
+
+Without Docker, each part can run separately: in the back-end, `pip install -r requirements.txt` and `python manage.py runserver` inside `backend/`; in the front-end, `npm install` and `npm run dev` inside `frontend/`.
