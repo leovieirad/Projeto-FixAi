@@ -1,0 +1,80 @@
+/* Estilos globais do FixAi.
+   Visual calmo, na linha da referencia escolhida, com identidade
+   propria. Responsivo desde a primeira tela: o cartao se adapta
+   do celular pequeno ao desktop sem rolagem horizontal. */
+
+:root {
+  --bg: #eef6f5;
+  --surface: #ffffff;
+  --text: #173a3a;
+  --muted: #5b7a78;
+  --accent: #0e9594;
+  --accent-soft: #dff2f1;
+  --warning: #b3541e;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.home {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.home-card {
+  width: min(100%, 34rem);
+  background: var(--surface);
+  border-radius: 1.5rem;
+  padding: clamp(1.75rem, 6vw, 3rem);
+  text-align: center;
+  box-shadow: 0 1.25rem 3rem rgb(23 58 58 / 0.1);
+}
+
+.home-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.home-card h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 12vw, 4.5rem);
+  line-height: 1;
+}
+
+.home-text {
+  margin: 1.25rem auto 0;
+  max-width: 26rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.api-status {
+  display: inline-block;
+  margin: 1.75rem 0 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.api-status-offline {
+  background: #fbe9dd;
+  color: var(--warning);
+}

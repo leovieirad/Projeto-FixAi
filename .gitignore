@@ -1,0 +1,46 @@
+# Segredos e configuracao local: nunca sobem para o GitHub.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencias instaladas: quem clonar instala as suas.
+node_modules/
+frontend/node_modules/
+.venv/
+venv/
+backend/.venv/
+backend/venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build e cache do front-end
+dist/
+frontend/dist/
+.vite/
+.cache/
+
+# Banco local, midia enviada por usuario e logs
+*.sqlite3
+db.sqlite3
+backend/db.sqlite3
+media/
+backend/media/
+*.log
+logs/
+
+# Arquivos temporarios, do sistema e do editor
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

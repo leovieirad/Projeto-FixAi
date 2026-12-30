@@ -1,0 +1,56 @@
+# Sobe o FixAi inteiro com um comando: docker compose up --build
+# As variaveis vem do arquivo .env local (fora do GitHub).
+# Sem .env, copie o .env.example para .env e ajuste os valores.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fixai}
+      POSTGRES_USER: ${POSTGRES_USER:-fixai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-senha-ficticia-de-exemplo}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fixai} -d ${POSTGRES_DB:-fixai}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    # Desenvolvimento: migra o banco e sobe o servidor do Django.
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-troque-por-uma-chave-secreta-de-verdade}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-True}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      USE_POSTGRES: "True"
+      POSTGRES_DB: ${POSTGRES_DB:-fixai}
+      POSTGRES_USER: ${POSTGRES_USER:-fixai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-senha-ficticia-de-exemplo}
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      AI_API_KEY: ${AI_API_KEY:-}
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
