@@ -11,45 +11,38 @@ Esse é um projeto de **Assistente de Estudos com IA** desenvolvido utilizando: 
 
 - **Cadastro e Login de Usuário**
   Sistema de autenticação para acesso aos materiais pessoais.
-
+  > **User Registration and Login**
+  > Authentication system for accessing personal materials.
+  
 - **Materiais de Estudo**
   Criação, edição e exclusão de materiais guardados por usuário.
+  > **Study Materials**
+  > Creation, editing, and deletion of materials saved per user.
 
 - **Resumo com IA**
   Resumo gerado a partir do material enviado.
+  > **AI Summary**
+  > Summary generated from the submitted material.
 
 - **Flashcards**
   Cartões de revisão criados a partir do conteúdo, com revisão espaçada.
+  > **Flashcards**
+  > Review cards created from the content, with spaced repetition.
 
 - **Quiz com Correção Explicada**
   Perguntas geradas do material, com explicação de cada resposta.
+  > **Quiz with Explained Answers**
+  > Questions generated from the material, with an explanation for each answer.
 
 - **Perguntas sobre o Material**
   Respostas com base no próprio conteúdo enviado pelo usuário.
+  > **Questions About the Material**
+  > Answers based on the content submitted by the user.
 
 - **Visual Responsivo**
   Funciona bem em desktop e dispositivos móveis.
-
-> **User Registration and Login**
-> Authentication system for accessing personal materials.
-
-> **Study Materials**
-> Creation, editing, and deletion of materials saved per user.
-
-> **AI Summary**
-> Summary generated from the submitted material.
-
-> **Flashcards**
-> Review cards created from the content, with spaced repetition.
-
-> **Quiz with Explained Answers**
-> Questions generated from the material, with an explanation for each answer.
-
-> **Questions About the Material**
-> Answers based on the content submitted by the user.
-
-> **Responsive Layout**
-> Works well on desktop and mobile devices.
+  > **Responsive Layout**
+  > Works well on desktop and mobile devices.
 
 ---
 
