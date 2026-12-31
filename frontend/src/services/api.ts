@@ -199,3 +199,46 @@ export async function confirmPasswordReset(input: {
   resetCsrf()
   return data.detail
 }
+
+// ---------- Materiais de estudo ----------
+
+export type Material = {
+  id: number
+  title: string
+  content: string
+  excerpt: string
+  character_count: number
+  created_at: string
+  updated_at: string
+}
+
+export type MaterialInput = {
+  title: string
+  content: string
+}
+
+export async function listMaterials(): Promise<Material[]> {
+  return request<Material[]>('/api/materials/')
+}
+
+export async function getMaterial(id: number): Promise<Material> {
+  return request<Material>(`/api/materials/${id}/`)
+}
+
+export async function createMaterial(input: MaterialInput): Promise<Material> {
+  return request<Material>('/api/materials/', { method: 'POST', body: input })
+}
+
+export async function updateMaterial(
+  id: number,
+  input: MaterialInput,
+): Promise<Material> {
+  return request<Material>(`/api/materials/${id}/`, {
+    method: 'PUT',
+    body: input,
+  })
+}
+
+export async function deleteMaterial(id: number): Promise<void> {
+  return request<void>(`/api/materials/${id}/`, { method: 'DELETE' })
+}

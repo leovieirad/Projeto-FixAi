@@ -1,17 +1,54 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Logo } from '../components/Logo'
-import type { User } from '../services/api'
+import { listMaterials } from '../services/api'
+import type { Material, User } from '../services/api'
 
 type DashboardPageProps = {
   user: User
   onLogout: () => Promise<void>
 }
 
-// Painel inicial desta etapa: confirma quem esta logado e prepara o
-// terreno. Os materiais de estudo entram na proxima etapa.
+function formatDate(value: string): string {
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(value))
+}
+
+// Painel: lista os materiais de estudo da pessoa logada, do mais
+// recente para o mais antigo. Criar, editar e apagar entram nos
+// proximos processos desta etapa.
 export function DashboardPage({ user, onLogout }: DashboardPageProps) {
   const [loggingOut, setLoggingOut] = useState(false)
+  const [materials, setMaterials] = useState<Material[] | null>(null)
+  const [loadError, setLoadError] = useState('')
   const firstName = user.name.trim().split(' ')[0] || user.name
+
+  const loadMaterials = useCallback(async () => {
+    setLoadError('')
+    setMaterials(null)
+    try {
+      setMaterials(await listMaterials())
+    } catch {
+      setLoadError('Não consegui carregar seus materiais agora.')
+    }
+  }, [])
+
+  // Busca inicial ao abrir o painel.
+  useEffect(() => {
+    let active = true
+    listMaterials()
+      .then((loaded) => {
+        if (active) setMaterials(loaded)
+      })
+      .catch(() => {
+        if (active) setLoadError('Não consegui carregar seus materiais agora.')
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   async function handleLogout() {
     setLoggingOut(true)
@@ -43,17 +80,62 @@ export function DashboardPage({ user, onLogout }: DashboardPageProps) {
         <p className="home-eyebrow">Seu painel de estudos</p>
         <h1>Olá, {firstName}.</h1>
         <p className="dashboard-text">
-          Sua conta está pronta. Na próxima etapa, você vai enviar seu material
-          de estudo aqui e eu transformo em resumo, flashcards e quiz.
+          Aqui ficam os materiais que você enviar. Eu transformo cada um em
+          resumo, flashcards e quiz para você fixar de verdade.
         </p>
       </section>
 
+      <section className="materials" aria-label="Meus materiais">
+        <div className="materials-head">
+          <h2>Meus materiais</h2>
+          {materials && materials.length > 0 && (
+            <span className="materials-count">
+              {materials.length}{' '}
+              {materials.length === 1 ? 'material' : 'materiais'}
+            </span>
+          )}
+        </div>
+
+        {loadError ? (
+          <div className="materials-empty" role="alert">
+            <p>{loadError}</p>
+            <button
+              className="button button-secondary"
+              type="button"
+              onClick={() => void loadMaterials()}
+            >
+              Tentar de novo
+            </button>
+          </div>
+        ) : materials === null ? (
+          <p className="materials-loading" role="status">
+            Carregando seus materiais...
+          </p>
+        ) : materials.length === 0 ? (
+          <div className="materials-empty">
+            <h3>Nenhum material ainda</h3>
+            <p>
+              Cole o texto de uma aula, um capítulo ou suas anotações e eu
+              cuido do resto: resumo, flashcards e quiz a partir dele.
+            </p>
+          </div>
+        ) : (
+          <div className="materials-grid">
+            {materials.map((material) => (
+              <article className="material-card" key={material.id}>
+                <h3>{material.title}</h3>
+                <p className="material-excerpt">{material.excerpt}</p>
+                <p className="material-meta">
+                  Atualizado em {formatDate(material.updated_at)} ·{' '}
+                  {material.character_count.toLocaleString('pt-BR')} caracteres
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
       <section className="dashboard-cards" aria-label="O que vem por aí">
-        <article className="dashboard-card">
-          <h2>Materiais</h2>
-          <p>Envie textos e guarde cada material na sua conta.</p>
-          <span className="dashboard-soon">Próxima etapa</span>
-        </article>
         <article className="dashboard-card">
           <h2>Resumo e flashcards</h2>
           <p>Eu gero o resumo e os cartões de revisão a partir do material.</p>

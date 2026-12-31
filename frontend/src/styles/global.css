@@ -480,6 +480,97 @@ input {
   font-weight: 700;
 }
 
+/* ---------- Materiais ---------- */
+
+.materials {
+  margin-top: 2.4rem;
+}
+
+.materials-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.materials-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.015em;
+}
+
+.materials-count {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.materials-loading {
+  color: var(--muted);
+  margin-top: 1.2rem;
+}
+
+.materials-empty {
+  margin-top: 1.2rem;
+  padding: clamp(1.4rem, 4vw, 2.2rem);
+  border: 1.5px dashed var(--border);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  text-align: center;
+}
+
+.materials-empty h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+}
+
+.materials-empty p {
+  margin: 0 auto 1.2rem;
+  max-width: 34rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.materials-empty p:last-child {
+  margin-bottom: 0;
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.material-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 1.4rem;
+}
+
+.material-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  overflow-wrap: anywhere;
+}
+
+.material-excerpt {
+  margin: 0.65rem 0 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.material-meta {
+  margin: auto 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
 /* ---------- Responsivo ---------- */
 
 @media (max-width: 56rem) {
@@ -510,6 +601,10 @@ input {
 
   .dashboard-cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .materials-head .button {
+    width: 100%;
   }
 }
 
