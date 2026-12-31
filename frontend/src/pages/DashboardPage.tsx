@@ -9,6 +9,16 @@ type DashboardPageProps = {
   onNavigate: (path: string) => void
 }
 
+// Frases que alternam abaixo da saudacao. A primeira e a frase
+// unica de quem usa "reduzir movimento": ela fica parada.
+const GREETING_PHRASES = [
+  'Seu conteúdo organizado para revisão: entenda, pratique e acompanhe o que já fixou.',
+  'Cada material vira um ciclo de revisão: resumo para entender, flashcard para fixar, quiz para comprovar.',
+  'Menos tempo organizando o material. Mais tempo aprendendo de verdade.',
+  'Do seu conteúdo, eu extraio o essencial e transformo em revisão ativa.',
+  'Transformo os seus materiais em resumos, flashcards e quizes para você revisar com método.',
+]
+
 function formatDate(value: string): string {
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
@@ -28,7 +38,23 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
   const [deleteError, setDeleteError] = useState('')
   const [notice, setNotice] = useState('')
   const cancelDeleteRef = useRef<HTMLButtonElement>(null)
+  const [phraseIndex, setPhraseIndex] = useState(0)
+  const [reducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
   const firstName = user.name.trim().split(' ')[0] || user.name
+
+  // Alterna a frase da saudacao a cada 4 segundos. Para quem usa
+  // "reduzir movimento" no sistema, fica uma frase so, parada.
+  useEffect(() => {
+    if (reducedMotion) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) {
+        setPhraseIndex((current) => (current + 1) % GREETING_PHRASES.length)
+      }
+    }, 4000)
+    return () => window.clearInterval(timer)
+  }, [reducedMotion])
 
   const loadMaterials = useCallback(async () => {
     setLoadError('')
@@ -118,9 +144,10 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
       <section className="dashboard-hero">
         <p className="home-eyebrow">Seu painel de estudos</p>
         <h1>Olá, {firstName}.</h1>
-        <p className="dashboard-text">
-          Aqui ficam os materiais que você enviar. Eu transformo cada um em
-          resumo, flashcards e quiz para você fixar de verdade.
+        <p className="dashboard-text dashboard-phrase" aria-live="off">
+          <span key={phraseIndex} className="dashboard-phrase-text">
+            {GREETING_PHRASES[phraseIndex]}
+          </span>
         </p>
       </section>
 
@@ -135,10 +162,13 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
               </span>
             )}
             <button
-              className="button button-primary"
+              className="button button-new-material"
               type="button"
               onClick={() => onNavigate('/materiais/novo')}
             >
+              <span className="button-new-material-plus" aria-hidden="true">
+                +
+              </span>
               Novo material
             </button>
           </div>
@@ -173,10 +203,13 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
               cuido do resto: resumo, flashcards e quiz a partir dele.
             </p>
             <button
-              className="button button-primary"
+              className="button button-new-material"
               type="button"
               onClick={() => onNavigate('/materiais/novo')}
             >
+              <span className="button-new-material-plus" aria-hidden="true">
+                +
+              </span>
               Criar meu primeiro material
             </button>
           </div>

@@ -97,6 +97,26 @@ textarea {
   background: var(--surface);
 }
 
+/* Botao de novo material: retangular suave, com o mesmo raio dos
+   cards, verde cheio por ser a acao principal do painel. */
+
+.button-new-material {
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 0.5rem 1.1rem rgb(11 124 123 / 0.28);
+}
+
+.button-new-material:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.button-new-material-plus {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
 /* ---------- Logo ---------- */
 /* Livro aberto com lampada acesa e o "Ai" colorido. Tudo em em,
    entao a logo escala junto com o tamanho da fonte de onde estiver. */
@@ -447,13 +467,14 @@ textarea {
 }
 
 .dashboard-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   margin-top: 2.2rem;
 }
 
 .dashboard-card {
+  flex: 1 1 min(100%, 19rem);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1.25rem;
@@ -479,6 +500,40 @@ textarea {
   color: var(--accent-strong);
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+/* Frase alternante abaixo da saudacao: altura minima fixa para a
+   troca nao empurrar o resto da pagina, com entrada suave. */
+
+.dashboard-phrase {
+  min-height: 1.65em;
+}
+
+.dashboard-phrase-text {
+  animation: phrase-in 0.45s ease both;
+}
+
+@keyframes phrase-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 56rem) {
+  .dashboard-phrase {
+    min-height: 3.3em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-phrase-text {
+    animation: none;
+  }
 }
 
 /* ---------- Materiais ---------- */
@@ -537,13 +592,14 @@ textarea {
 }
 
 .materials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   margin-top: 1.2rem;
 }
 
 .material-card {
+  flex: 1 1 min(100%, 19rem);
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -739,10 +795,6 @@ textarea {
   .auth-panel {
     align-items: start;
     padding: 1.1rem 1rem 2rem;
-  }
-
-  .dashboard-cards {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .materials-head-actions {
