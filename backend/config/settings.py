@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     # Apps do FixAi (cada um cuida de uma parte do produto)
     "apps.core",
     "apps.accounts",
+    "apps.materials",
 ]
 
 MIDDLEWARE = [
