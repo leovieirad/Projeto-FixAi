@@ -10,9 +10,9 @@ Esse é um projeto de **Assistente de Estudos com IA** desenvolvido utilizando: 
 ## 📋 Funcionalidades (Features)
 
 - **Cadastro e Login de Usuário**  
-  Sistema de autenticação para acesso aos materiais pessoais.
+  Sistema de autenticação com cadastro, login, logout e recuperação de senha para acesso aos materiais pessoais.
   > **User Registration and Login**  
-  > Authentication system for accessing personal materials.
+  > Authentication system with registration, login, logout, and password recovery for accessing personal materials.
   
 - **Materiais de Estudo**  
   Criação, edição e exclusão de materiais guardados por usuário.
@@ -104,7 +104,7 @@ A interface do FixAi segue um estilo calmo e limpo, pensado para estudo: telas c
 4. **Acesse a aplicação:**
    Abra seu navegador e vá para `http://localhost:5173/`
 
-Sem Docker, dá para rodar cada parte separada: no back-end, `pip install -r requirements.txt` e `python manage.py runserver` dentro de `backend/`; no front-end, `npm install` e `npm run dev` dentro de `frontend/`.
+Sem Docker, dá para rodar cada parte separada: no back-end, `pip install -r requirements.txt`, `python manage.py migrate` e `python manage.py runserver` dentro de `backend/`; no front-end, `npm install` e `npm run dev` dentro de `frontend/`. No desenvolvimento local, o e-mail de recuperação de senha é impresso no terminal do back-end, com o link para criar a senha nova.
 
 ---
 
@@ -136,4 +136,4 @@ Sem Docker, dá para rodar cada parte separada: no back-end, `pip install -r req
 4. **Access the application:**
    Open your browser and go to `http://localhost:5173/`
 
-Without Docker, each part can run separately: in the back-end, `pip install -r requirements.txt` and `python manage.py runserver` inside `backend/`; in the front-end, `npm install` and `npm run dev` inside `frontend/`.
+Without Docker, each part can run separately: in the back-end, `pip install -r requirements.txt`, `python manage.py migrate`, and `python manage.py runserver` inside `backend/`; in the front-end, `npm install` and `npm run dev` inside `frontend/`. In local development, the password recovery email is printed in the back-end terminal, with the link to create a new password.
