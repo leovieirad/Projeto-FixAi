@@ -6,6 +6,7 @@ import type { Material, User } from '../services/api'
 type DashboardPageProps = {
   user: User
   onLogout: () => Promise<void>
+  onNavigate: (path: string) => void
 }
 
 function formatDate(value: string): string {
@@ -17,9 +18,8 @@ function formatDate(value: string): string {
 }
 
 // Painel: lista os materiais de estudo da pessoa logada, do mais
-// recente para o mais antigo. Criar, editar e apagar entram nos
-// proximos processos desta etapa.
-export function DashboardPage({ user, onLogout }: DashboardPageProps) {
+// recente para o mais antigo, com caminho para criar e editar.
+export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps) {
   const [loggingOut, setLoggingOut] = useState(false)
   const [materials, setMaterials] = useState<Material[] | null>(null)
   const [loadError, setLoadError] = useState('')
@@ -88,12 +88,21 @@ export function DashboardPage({ user, onLogout }: DashboardPageProps) {
       <section className="materials" aria-label="Meus materiais">
         <div className="materials-head">
           <h2>Meus materiais</h2>
-          {materials && materials.length > 0 && (
-            <span className="materials-count">
-              {materials.length}{' '}
-              {materials.length === 1 ? 'material' : 'materiais'}
-            </span>
-          )}
+          <div className="materials-head-actions">
+            {materials && materials.length > 0 && (
+              <span className="materials-count">
+                {materials.length}{' '}
+                {materials.length === 1 ? 'material' : 'materiais'}
+              </span>
+            )}
+            <button
+              className="button button-primary"
+              type="button"
+              onClick={() => onNavigate('/materiais/novo')}
+            >
+              Novo material
+            </button>
+          </div>
         </div>
 
         {loadError ? (
@@ -118,6 +127,13 @@ export function DashboardPage({ user, onLogout }: DashboardPageProps) {
               Cole o texto de uma aula, um capítulo ou suas anotações e eu
               cuido do resto: resumo, flashcards e quiz a partir dele.
             </p>
+            <button
+              className="button button-primary"
+              type="button"
+              onClick={() => onNavigate('/materiais/novo')}
+            >
+              Criar meu primeiro material
+            </button>
           </div>
         ) : (
           <div className="materials-grid">
@@ -129,6 +145,17 @@ export function DashboardPage({ user, onLogout }: DashboardPageProps) {
                   Atualizado em {formatDate(material.updated_at)} ·{' '}
                   {material.character_count.toLocaleString('pt-BR')} caracteres
                 </p>
+                <div className="material-actions">
+                  <button
+                    className="button button-secondary"
+                    type="button"
+                    onClick={() =>
+                      onNavigate(`/materiais/${material.id}/editar`)
+                    }
+                  >
+                    Abrir e editar
+                  </button>
+                </div>
               </article>
             ))}
           </div>

@@ -3,6 +3,7 @@ import { DashboardPage } from './pages/DashboardPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
+import { MaterialFormPage } from './pages/MaterialFormPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { fetchCurrentUser, logout } from './services/api'
@@ -17,6 +18,7 @@ const TITLES: Record<string, string> = {
   '/esqueci-senha': 'Recuperar senha — FixAi',
   '/redefinir-senha': 'Criar senha nova — FixAi',
   '/painel': 'Meu painel — FixAi',
+  '/materiais/novo': 'Novo material — FixAi',
 }
 
 export default function App() {
@@ -59,20 +61,25 @@ export default function App() {
   // Painel exige conta; tela de acesso com conta ativa vai ao painel.
   // A rota efetiva e derivada na renderizacao e o efeito so sincroniza
   // o endereco do navegador com ela.
+  const editMatch = path.match(/^\/materiais\/(\d+)\/editar$/)
+  const editId = editMatch ? Number(editMatch[1]) : null
+  const isMaterialForm = path === '/materiais/novo' || editId !== null
   const effectivePath = checkingSession
     ? path
-    : path === '/painel' && !user
+    : (path === '/painel' || isMaterialForm) && !user
       ? '/login'
       : (path === '/login' || path === '/cadastro') && user
         ? '/painel'
         : path
 
   useEffect(() => {
-    document.title = TITLES[effectivePath] ?? TITLES['/']
+    document.title =
+      TITLES[effectivePath] ??
+      (editId !== null ? 'Editar material — FixAi' : TITLES['/'])
     if (effectivePath !== path) {
       window.history.replaceState(null, '', effectivePath)
     }
-  }, [path, effectivePath])
+  }, [path, effectivePath, editId])
 
   function handleAuthenticated(authenticatedUser: User) {
     setUser(authenticatedUser)
@@ -121,7 +128,26 @@ export default function App() {
         </main>
       )
     }
-    return <DashboardPage user={user} onLogout={handleLogout} />
+    return (
+      <DashboardPage user={user} onLogout={handleLogout} onNavigate={navigate} />
+    )
+  }
+  if (isMaterialForm) {
+    if (checkingSession || !user) {
+      return (
+        <main className="home">
+          <p className="api-status" role="status">
+            Carregando...
+          </p>
+        </main>
+      )
+    }
+    return (
+      <MaterialFormPage
+        materialId={editId}
+        onNavigate={navigate}
+      />
+    )
   }
 
   return <HomePage user={user} onNavigate={navigate} />
