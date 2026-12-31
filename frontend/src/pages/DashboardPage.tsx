@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Logo } from '../components/Logo'
-import { listMaterials } from '../services/api'
+import { deleteMaterial, listMaterials } from '../services/api'
 import type { Material, User } from '../services/api'
 
 type DashboardPageProps = {
@@ -23,6 +23,11 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
   const [loggingOut, setLoggingOut] = useState(false)
   const [materials, setMaterials] = useState<Material[] | null>(null)
   const [loadError, setLoadError] = useState('')
+  const [materialToDelete, setMaterialToDelete] = useState<Material | null>(null)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
+  const [notice, setNotice] = useState('')
+  const cancelDeleteRef = useRef<HTMLButtonElement>(null)
   const firstName = user.name.trim().split(' ')[0] || user.name
 
   const loadMaterials = useCallback(async () => {
@@ -49,6 +54,40 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
       active = false
     }
   }, [])
+
+  // Ao abrir a confirmacao, o foco vai para Cancelar: apagar nunca
+  // e a acao padrao de quem so apertou Enter sem querer.
+  useEffect(() => {
+    if (materialToDelete) cancelDeleteRef.current?.focus()
+  }, [materialToDelete])
+
+  useEffect(() => {
+    if (!materialToDelete) return
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !deleting) setMaterialToDelete(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [materialToDelete, deleting])
+
+  async function handleDelete() {
+    if (!materialToDelete) return
+    setDeleting(true)
+    setDeleteError('')
+    try {
+      await deleteMaterial(materialToDelete.id)
+      setMaterials((current) =>
+        current?.filter((material) => material.id !== materialToDelete.id) ??
+        current,
+      )
+      setNotice(`Material "${materialToDelete.title}" apagado.`)
+      setMaterialToDelete(null)
+    } catch {
+      setDeleteError('Não consegui apagar agora. Tente de novo em instantes.')
+    } finally {
+      setDeleting(false)
+    }
+  }
 
   async function handleLogout() {
     setLoggingOut(true)
@@ -105,6 +144,12 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
           </div>
         </div>
 
+        {notice && (
+          <p className="alert alert-success" role="status">
+            {notice}
+          </p>
+        )}
+
         {loadError ? (
           <div className="materials-empty" role="alert">
             <p>{loadError}</p>
@@ -155,6 +200,17 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
                   >
                     Abrir e editar
                   </button>
+                  <button
+                    className="button button-danger-ghost"
+                    type="button"
+                    onClick={() => {
+                      setNotice('')
+                      setDeleteError('')
+                      setMaterialToDelete(material)
+                    }}
+                  >
+                    Apagar
+                  </button>
                 </div>
               </article>
             ))}
@@ -174,6 +230,54 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
           <span className="dashboard-soon">Em breve</span>
         </article>
       </section>
+
+      {materialToDelete && (
+        <div
+          className="modal-overlay"
+          onClick={() => {
+            if (!deleting) setMaterialToDelete(null)
+          }}
+        >
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-material-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="delete-material-title">Apagar este material?</h2>
+            <p>
+              "{materialToDelete.title}" sai da sua conta e não dá para
+              desfazer. Resumo, flashcards e quiz dele também somem quando
+              existirem.
+            </p>
+            {deleteError && (
+              <p className="alert alert-error" role="alert">
+                {deleteError}
+              </p>
+            )}
+            <div className="modal-actions">
+              <button
+                ref={cancelDeleteRef}
+                className="button button-secondary"
+                type="button"
+                disabled={deleting}
+                onClick={() => setMaterialToDelete(null)}
+              >
+                Cancelar
+              </button>
+              <button
+                className="button button-danger"
+                type="button"
+                disabled={deleting}
+                onClick={() => void handleDelete()}
+              >
+                {deleting ? 'Apagando...' : 'Apagar material'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   )
 }

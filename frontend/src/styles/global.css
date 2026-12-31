@@ -644,6 +644,75 @@ textarea {
   gap: 0.8rem;
 }
 
+/* ---------- Apagar material ---------- */
+
+.button-danger {
+  background: #b3261e;
+  color: #ffffff;
+}
+
+.button-danger:hover:not(:disabled) {
+  background: #8f1d17;
+}
+
+.button-danger-ghost {
+  background: transparent;
+  color: #b3261e;
+  border-color: #efc4c1;
+}
+
+.button-danger-ghost:hover:not(:disabled) {
+  background: #fdecea;
+  border-color: #b3261e;
+}
+
+.material-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.7rem;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(18 51 50 / 0.55);
+}
+
+.modal {
+  width: min(100%, 28rem);
+  padding: 1.6rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 1.5rem 3rem rgb(18 51 50 / 0.3);
+}
+
+.modal h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.3rem;
+}
+
+.modal p {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+.materials .alert {
+  margin-top: 1.2rem;
+}
+
 /* ---------- Responsivo ---------- */
 
 @media (max-width: 56rem) {
@@ -685,6 +754,10 @@ textarea {
   }
 
   .material-form-actions .button {
+    flex: 1;
+  }
+
+  .modal-actions .button {
     flex: 1;
   }
 }
