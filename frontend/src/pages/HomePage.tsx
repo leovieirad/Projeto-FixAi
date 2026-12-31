@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Logo } from '../components/Logo'
 import { checkApiHealth } from '../services/api'
 import type { User } from '../services/api'
 
@@ -32,7 +33,7 @@ export function HomePage({ user, onNavigate }: HomePageProps) {
     <main className="home">
       <section className="home-card">
         <p className="home-eyebrow">Assistente de estudos com IA</p>
-        <h1>FixAi</h1>
+        <h1><Logo className="logo-large" /></h1>
         <p className="home-text">
           Transformo material de estudo em resumo, flashcards e quiz para
           fixar o conteúdo de verdade.

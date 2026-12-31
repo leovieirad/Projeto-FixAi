@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Logo } from '../components/Logo'
 import type { User } from '../services/api'
 
 type DashboardPageProps = {
@@ -24,9 +25,7 @@ export function DashboardPage({ user, onLogout }: DashboardPageProps) {
   return (
     <main className="dashboard">
       <header className="dashboard-header">
-        <p className="brand-mark" aria-hidden="true">
-          <span className="brand-mark-icon">F</span> FixAi
-        </p>
+        <Logo />
         <div className="dashboard-account">
           <span className="dashboard-email">{user.email}</span>
           <button

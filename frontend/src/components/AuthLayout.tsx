@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Logo } from './Logo'
 
 type AuthLayoutProps = {
   title: string
@@ -13,13 +14,13 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
   return (
     <main className="auth">
       <section className="auth-brand" aria-label="Sobre o FixAi">
-        <p className="brand-mark" aria-hidden="true">
-          <span className="brand-mark-icon">F</span> FixAi
+        <p className="auth-logo">
+          <Logo />
         </p>
         <h2>Estude a partir do seu próprio material.</h2>
         <p className="auth-brand-text">
-          Transformo o conteúdo que você enviar em resumo, flashcards e quiz,
-          para fixar de verdade em vez de só reler.
+          Transformando o seu conteúdo em resumo, flashcards e quizes,
+          contribuindo para os seus estudos.
         </p>
         <ul className="auth-brand-list">
           <li>Resumo direto do seu material</li>
