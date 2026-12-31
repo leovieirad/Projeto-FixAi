@@ -15,9 +15,9 @@ Esse é um projeto de **Assistente de Estudos com IA** desenvolvido utilizando: 
   > Authentication system with registration, login, logout, and password recovery for accessing personal materials.
   
 - **Materiais de Estudo**  
-  Criação, edição e exclusão de materiais guardados por usuário.
+  Painel com os materiais da conta: criar colando o texto, editar e apagar com confirmação, cada material guardado por usuário.
   > **Study Materials**  
-  > Creation, editing, and deletion of materials saved per user.
+  > Dashboard with the account's materials: create by pasting text, edit, and delete with confirmation, each material saved per user.
 
 - **Resumo com IA**  
   Resumo gerado a partir do material enviado.
