@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "corsheaders",
     # Apps do FixAi (cada um cuida de uma parte do produto)
     "apps.core",
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -104,7 +105,7 @@ else:
     }
 
 # Validacao de senha do proprio Django: barra senha curta, comum ou
-# parecida com os dados do usuario. Entra em uso na etapa de cadastro.
+# parecida com os dados do usuario. Vale no cadastro e na recuperacao.
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
@@ -124,9 +125,39 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # So o front local de desenvolvimento. Nunca liberar geral ("*"),
 # porque isso deixaria qualquer site usar a API no navegador do usuario.
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
 ]
+
+# A sessao viaja em cookie, entao o navegador so manda o cookie nas
+# chamadas do front se o CORS liberar credenciais para essa origem.
+CORS_ALLOW_CREDENTIALS = True
+
+# Origens aceitas no POST com CSRF. Sem isso, o Django recusa o login
+# vindo do front em outra porta, mesmo sendo a mesma maquina.
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CSRF_TRUSTED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+
+# Cookies de sessao e CSRF: httpOnly na sessao (JavaScript nao le),
+# SameSite=Lax contra envio vindo de outro site e Secure fora do
+# desenvolvimento, para o cookie so viajar em HTTPS.
+SECURE_COOKIES = env_bool("DJANGO_SECURE_COOKIES", default=not DEBUG)
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SECURE = SECURE_COOKIES
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14  # 14 dias logado
+CSRF_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SECURE = SECURE_COOKIES
 
 REST_FRAMEWORK = {
     # Por padrao, a API exige usuario logado. Endpoint publico precisa
@@ -137,7 +168,26 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication",
     ],
+    # Teto de tentativas nos endpoints publicos de conta (login,
+    # cadastro e recuperacao), contra forca bruta e spam.
+    "DEFAULT_THROTTLE_RATES": {
+        "auth": "20/min",
+    },
 }
+
+# Endereco do front, usado no link de recuperacao de senha.
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
+
+# E-mail de recuperacao: em desenvolvimento, o backend de console
+# imprime a mensagem (com o link) no terminal do servidor, sem
+# precisar de servico de e-mail de verdade para testar o fluxo.
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+)
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "fixai@example.com")
+
+# Link de recuperacao vale 1 hora, nao os 3 dias padrao do Django.
+PASSWORD_RESET_TIMEOUT = 60 * 60
 
 # Chave da IA: lida do ambiente e usada so no back-end.
 # Ela nunca vai para o front nem para o GitHub.

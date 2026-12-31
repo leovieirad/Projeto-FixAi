@@ -31,6 +31,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-senha-ficticia-de-exemplo}
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      EMAIL_BACKEND: ${EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-fixai@example.com}
       AI_API_KEY: ${AI_API_KEY:-}
     volumes:
       - ./backend:/app
