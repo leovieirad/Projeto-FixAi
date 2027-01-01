@@ -191,6 +191,13 @@ DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "fixai@example.com")
 # Link de recuperacao vale 1 hora, nao os 3 dias padrao do Django.
 PASSWORD_RESET_TIMEOUT = 60 * 60
 
-# Chave da IA: lida do ambiente e usada so no back-end.
-# Ela nunca vai para o front nem para o GitHub.
-AI_API_KEY = os.getenv("AI_API_KEY", "")
+# IA de estudo (Google Gemini): a chave e lida do ambiente e usada
+# so no back-end. Ela nunca vai para o front nem para o GitHub.
+# Sem chave, a geracao roda em modo demonstracao, com conteudo
+# ficticio marcado como demonstracao.
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+
+# Teto de geracoes por pessoa por dia, para proteger a cota
+# gratuita do provedor de um uso descontrolado.
+STUDY_DAILY_GENERATION_LIMIT = int(os.getenv("STUDY_DAILY_GENERATION_LIMIT", "10"))
