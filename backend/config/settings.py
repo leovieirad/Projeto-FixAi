@@ -174,6 +174,8 @@ REST_FRAMEWORK = {
     # cadastro e recuperacao), contra forca bruta e spam.
     "DEFAULT_THROTTLE_RATES": {
         "auth": "20/min",
+        # Geracao com IA: teto de ritmo alem do limite diario.
+        "study": "10/min",
     },
 }
 
