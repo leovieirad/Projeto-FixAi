@@ -225,6 +225,15 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
                 </p>
                 <div className="material-actions">
                   <button
+                    className="button button-new-material"
+                    type="button"
+                    onClick={() =>
+                      onNavigate(`/materiais/${material.id}/estudar`)
+                    }
+                  >
+                    Estudar com IA
+                  </button>
+                  <button
                     className="button button-secondary"
                     type="button"
                     onClick={() =>
@@ -254,13 +263,13 @@ export function DashboardPage({ user, onLogout, onNavigate }: DashboardPageProps
       <section className="dashboard-cards" aria-label="O que vem por aí">
         <article className="dashboard-card">
           <h2>Resumo e flashcards</h2>
-          <p>Eu gero o resumo e os cartões de revisão a partir do material.</p>
-          <span className="dashboard-soon">Em breve</span>
+          <p>Eu gero o resumo e os cartões de revisão a partir de qualquer material seu.</p>
+          <span className="dashboard-soon">Disponível</span>
         </article>
         <article className="dashboard-card">
           <h2>Quiz</h2>
           <p>Perguntas do seu conteúdo, com a correção explicada.</p>
-          <span className="dashboard-soon">Em breve</span>
+          <span className="dashboard-soon">Disponível</span>
         </article>
       </section>
 

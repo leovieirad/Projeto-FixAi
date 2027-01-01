@@ -418,6 +418,11 @@ textarea {
   color: var(--success);
 }
 
+.alert-warning {
+  background: #fff4e0;
+  color: #7a4b00;
+}
+
 /* ---------- Painel ---------- */
 
 .dashboard {
@@ -769,6 +774,193 @@ textarea {
   margin-top: 1.2rem;
 }
 
+
+/* ---------- Tela de estudo ---------- */
+
+.material-actions .button-new-material {
+  grid-column: 1 / -1;
+}
+
+.study-wrap {
+  margin-top: clamp(2.2rem, 7vw, 3.6rem);
+}
+
+.study-wrap h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 6vw, 2.7rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.study-generate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 1.8rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+}
+
+.study-usage {
+  margin: 0;
+  font-weight: 800;
+}
+
+.study-privacy {
+  margin: 0.35rem 0 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.study-demo-badge {
+  margin: 1.2rem 0 0;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--accent);
+  border-radius: 0.85rem;
+  background: #eef8f7;
+  color: var(--accent-strong);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.study-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+}
+
+.study-tab {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.study-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.study-tab.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.study-panel {
+  margin-top: 1rem;
+  padding: clamp(1.3rem, 4vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+}
+
+.study-panel > p {
+  margin: 0 0 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.study-panel > p:last-child {
+  margin-bottom: 0;
+}
+
+.flashcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 16rem;
+  padding: 2rem 1.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: 1.25rem;
+  background: linear-gradient(160deg, #f4fbfa, #e7f4f3);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.flashcard:hover {
+  border-color: var(--accent);
+}
+
+.flashcard-side {
+  color: var(--accent-strong);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flashcard-text {
+  max-width: 38rem;
+  font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.flashcard-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.quiz-list {
+  display: grid;
+  gap: 1.6rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.quiz-question h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.quiz-question ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-question li {
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Responsivo ---------- */
 
 @media (max-width: 56rem) {
@@ -810,6 +1002,14 @@ textarea {
   }
 
   .modal-actions .button {
+    flex: 1;
+  }
+
+  .study-generate .button {
+    width: 100%;
+  }
+
+  .study-tab {
     flex: 1;
   }
 }

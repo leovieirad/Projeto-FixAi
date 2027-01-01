@@ -70,7 +70,9 @@ function parseError(status: number, data: unknown): ApiError {
     }
   }
 
-  if (status === 429) {
+  // O 429 generico so entra se o servidor nao mandou a propria
+  // explicacao, como o limite diario de geracoes.
+  if (status === 429 && message === 'Algo deu errado. Tente de novo em instantes.') {
     message = 'Muitas tentativas em pouco tempo. Espere um pouco e tente de novo.'
   }
   return new ApiError(status, message, fieldErrors)
@@ -241,4 +243,49 @@ export async function updateMaterial(
 
 export async function deleteMaterial(id: number): Promise<void> {
   return request<void>(`/api/materials/${id}/`, { method: 'DELETE' })
+}
+
+// ---------- Conjunto de estudo gerado pela IA ----------
+
+export type Flashcard = {
+  front: string
+  back: string
+}
+
+export type QuizQuestion = {
+  question: string
+  options: string[]
+  correct_index: number
+  explanation: string
+}
+
+export type StudySet = {
+  id: number
+  material: number
+  summary: string
+  flashcards: Flashcard[]
+  quiz: QuizQuestion[]
+  model_name: string
+  is_demo: boolean
+  material_updated_at: string
+  created_at: string
+  updated_at: string
+}
+
+export type StudyState = {
+  study_set: StudySet | null
+  is_outdated: boolean
+  generations_today: number
+  daily_limit: number
+}
+
+export async function getStudyState(materialId: number): Promise<StudyState> {
+  return request<StudyState>(`/api/materials/${materialId}/study/`)
+}
+
+export async function generateStudySet(materialId: number): Promise<StudyState> {
+  return request<StudyState>(`/api/materials/${materialId}/study/`, {
+    method: 'POST',
+    body: {},
+  })
 }

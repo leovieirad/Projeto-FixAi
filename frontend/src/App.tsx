@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage'
 import { MaterialFormPage } from './pages/MaterialFormPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
+import { StudyPage } from './pages/StudyPage'
 import { fetchCurrentUser, logout } from './services/api'
 import type { User } from './services/api'
 
@@ -63,10 +64,13 @@ export default function App() {
   // o endereco do navegador com ela.
   const editMatch = path.match(/^\/materiais\/(\d+)\/editar$/)
   const editId = editMatch ? Number(editMatch[1]) : null
+  const studyMatch = path.match(/^\/materiais\/(\d+)\/estudar$/)
+  const studyId = studyMatch ? Number(studyMatch[1]) : null
   const isMaterialForm = path === '/materiais/novo' || editId !== null
+  const isProtectedPage = isMaterialForm || studyId !== null
   const effectivePath = checkingSession
     ? path
-    : (path === '/painel' || isMaterialForm) && !user
+    : (path === '/painel' || isProtectedPage) && !user
       ? '/login'
       : (path === '/login' || path === '/cadastro') && user
         ? '/painel'
@@ -75,11 +79,15 @@ export default function App() {
   useEffect(() => {
     document.title =
       TITLES[effectivePath] ??
-      (editId !== null ? 'Editar material — FixAi' : TITLES['/'])
+      (editId !== null
+        ? 'Editar material — FixAi'
+        : studyId !== null
+          ? 'Estudar com IA — FixAi'
+          : TITLES['/'])
     if (effectivePath !== path) {
       window.history.replaceState(null, '', effectivePath)
     }
-  }, [path, effectivePath, editId])
+  }, [path, effectivePath, editId, studyId])
 
   function handleAuthenticated(authenticatedUser: User) {
     setUser(authenticatedUser)
@@ -148,6 +156,19 @@ export default function App() {
         onNavigate={navigate}
       />
     )
+  }
+
+  if (studyId !== null) {
+    if (checkingSession || !user) {
+      return (
+        <main className="home">
+          <p className="api-status" role="status">
+            Carregando...
+          </p>
+        </main>
+      )
+    }
+    return <StudyPage materialId={studyId} onNavigate={navigate} />
   }
 
   return <HomePage user={user} onNavigate={navigate} />

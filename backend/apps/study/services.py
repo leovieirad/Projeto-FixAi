@@ -92,46 +92,46 @@ def validate_study_payload(data):
 
     summary = _clean_text(data.get("summary"), minimum=80, maximum=8000)
     if summary is None:
-        raise StudyGenerationError("A IA nao gerou um resumo valido.")
+        raise StudyGenerationError("A IA não gerou um resumo válido.")
 
     raw_flashcards = data.get("flashcards")
     if not isinstance(raw_flashcards, list) or not 5 <= len(raw_flashcards) <= 12:
-        raise StudyGenerationError("A IA nao gerou flashcards validos.")
+        raise StudyGenerationError("A IA não gerou flashcards válidos.")
     flashcards = []
     for item in raw_flashcards:
         if not isinstance(item, dict):
-            raise StudyGenerationError("A IA nao gerou flashcards validos.")
+            raise StudyGenerationError("A IA não gerou flashcards válidos.")
         front = _clean_text(item.get("front"), minimum=3, maximum=300)
         back = _clean_text(item.get("back"), minimum=3, maximum=1000)
         if front is None or back is None:
-            raise StudyGenerationError("A IA nao gerou flashcards validos.")
+            raise StudyGenerationError("A IA não gerou flashcards válidos.")
         flashcards.append({"front": front, "back": back})
 
     raw_quiz = data.get("quiz")
     if not isinstance(raw_quiz, list) or not 3 <= len(raw_quiz) <= 8:
-        raise StudyGenerationError("A IA nao gerou um quiz valido.")
+        raise StudyGenerationError("A IA não gerou um quiz válido.")
     quiz = []
     for item in raw_quiz:
         if not isinstance(item, dict):
-            raise StudyGenerationError("A IA nao gerou um quiz valido.")
+            raise StudyGenerationError("A IA não gerou um quiz válido.")
         question = _clean_text(item.get("question"), minimum=5, maximum=500)
         explanation = _clean_text(item.get("explanation"), minimum=5, maximum=1000)
         raw_options = item.get("options")
         correct_index = item.get("correct_index")
         if question is None or explanation is None:
-            raise StudyGenerationError("A IA nao gerou um quiz valido.")
+            raise StudyGenerationError("A IA não gerou um quiz válido.")
         if not isinstance(raw_options, list) or len(raw_options) != 4:
-            raise StudyGenerationError("A IA nao gerou um quiz valido.")
+            raise StudyGenerationError("A IA não gerou um quiz válido.")
         options = [_clean_text(option, minimum=1, maximum=300) for option in raw_options]
         if any(option is None for option in options) or len(set(options)) != 4:
-            raise StudyGenerationError("A IA nao gerou um quiz valido.")
+            raise StudyGenerationError("A IA não gerou um quiz válido.")
         # bool e subclasse de int em Python; True nao e indice valido.
         if (
             not isinstance(correct_index, int)
             or isinstance(correct_index, bool)
             or not 0 <= correct_index <= 3
         ):
-            raise StudyGenerationError("A IA nao gerou um quiz valido.")
+            raise StudyGenerationError("A IA não gerou um quiz válido.")
         quiz.append(
             {
                 "question": question,
@@ -149,86 +149,86 @@ def demo_study_payload(material):
     title = material.title
     return {
         "summary": (
-            f"Este e um resumo de demonstracao do material \"{title}\". "
-            "Ele existe para voce conhecer a tela de estudo sem precisar "
+            f"Este é um resumo de demonstração do material \"{title}\". "
+            "Ele existe para você conhecer a tela de estudo sem precisar "
             "de uma chave do Gemini configurada no servidor. Com a chave "
-            "configurada, o resumo, os flashcards e o quiz sao gerados a "
-            "partir do conteudo real do seu material, organizando os "
-            "pontos principais para revisao ativa."
+            "configurada, o resumo, os flashcards e o quiz são gerados a "
+            "partir do conteúdo real do seu material, organizando os "
+            "pontos principais para revisão ativa."
         ),
         "flashcards": [
             {
-                "front": "O que e o modo demonstracao do FixAi?",
-                "back": "Um conjunto ficticio gerado sem chamar a IA, para testar o produto sem chave configurada.",
+                "front": "O que é o modo demonstração do FixAi?",
+                "back": "Um conjunto fictício gerado sem chamar a IA, para testar o produto sem chave configurada.",
             },
             {
-                "front": "O que acontece quando a chave do Gemini esta configurada?",
-                "back": "O resumo, os flashcards e o quiz passam a ser gerados a partir do conteudo do material.",
+                "front": "O que acontece quando a chave do Gemini está configurada?",
+                "back": "O resumo, os flashcards e o quiz passam a ser gerados a partir do conteúdo do material.",
             },
             {
                 "front": "Para que serve um flashcard?",
-                "back": "Para recuperar a resposta da memoria antes de conferir, o que fixa melhor do que reler.",
+                "back": "Para recuperar a resposta da memória antes de conferir, o que fixa melhor do que reler.",
             },
             {
-                "front": "Para que serve o quiz com correcao explicada?",
-                "back": "Para comprovar o que ja foi fixado e entender o erro quando a resposta sai errada.",
+                "front": "Para que serve o quiz com correção explicada?",
+                "back": "Para comprovar o que já foi fixado e entender o erro quando a resposta sai errada.",
             },
             {
                 "front": "Onde a chave da IA fica guardada?",
-                "back": "Somente no back-end, em variavel de ambiente fora do repositorio.",
+                "back": "Somente no back-end, em variável de ambiente fora do repositório.",
             },
             {
-                "front": "O que fazer se o material for editado depois da geracao?",
-                "back": "Gerar um conjunto novo, para o estudo acompanhar o conteudo atualizado.",
+                "front": "O que fazer se o material for editado depois da geração?",
+                "back": "Gerar um conjunto novo, para o estudo acompanhar o conteúdo atualizado.",
             },
         ],
         "quiz": [
             {
-                "question": "No modo demonstracao, o conjunto de estudo e gerado como?",
+                "question": "No modo demonstração, o conjunto de estudo é gerado como?",
                 "options": [
-                    "Com conteudo ficticio, sem chamar a IA",
+                    "Com conteúdo fictício, sem chamar a IA",
                     "Chamando o Gemini sem chave",
                     "Copiando o material inteiro",
                     "Buscando na internet",
                 ],
                 "correct_index": 0,
-                "explanation": "Sem chave configurada, o FixAi usa conteudo ficticio marcado como demonstracao.",
+                "explanation": "Sem chave configurada, o FixAi usa conteúdo fictício marcado como demonstração.",
             },
             {
-                "question": "Qual e o papel do resumo no ciclo de revisao?",
+                "question": "Qual é o papel do resumo no ciclo de revisão?",
                 "options": [
                     "Substituir o material para sempre",
                     "Organizar os pontos principais para entender",
-                    "Esconder as partes dificeis",
-                    "Aumentar o tamanho do conteudo",
+                    "Esconder as partes difíceis",
+                    "Aumentar o tamanho do conteúdo",
                 ],
                 "correct_index": 1,
                 "explanation": "O resumo organiza o essencial; flashcards e quiz cuidam de fixar e comprovar.",
             },
             {
-                "question": "Por que a chave da IA fica so no back-end?",
+                "question": "Por que a chave da IA fica só no back-end?",
                 "options": [
-                    "Para a pagina carregar mais rapido",
-                    "Porque o navegador nao aceita chaves",
-                    "Para ninguem copiar a chave pelo navegador",
+                    "Para a página carregar mais rápido",
+                    "Porque o navegador não aceita chaves",
+                    "Para ninguém copiar a chave pelo navegador",
                     "Para gastar menos cota",
                 ],
                 "correct_index": 2,
-                "explanation": "Chave no navegador e chave publica: qualquer pessoa poderia copia-la e usar a sua cota.",
+                "explanation": "Chave no navegador é chave pública: qualquer pessoa poderia copiá-la e usar a sua cota.",
             },
             {
-                "question": "O que a validacao da resposta da IA garante?",
+                "question": "O que a validação da resposta da IA garante?",
                 "options": [
-                    "Que a IA nunca erra o conteudo",
-                    "Que so entra no banco o que esta no formato esperado",
-                    "Que a geracao fica gratuita para sempre",
-                    "Que o quiz fica mais facil",
+                    "Que a IA nunca erra o conteúdo",
+                    "Que só entra no banco o que está no formato esperado",
+                    "Que a geração fica gratuita para sempre",
+                    "Que o quiz fica mais fácil",
                 ],
                 "correct_index": 1,
-                "explanation": "A resposta e conferida campo a campo antes de salvar; fora do formato, nada e gravado.",
+                "explanation": "A resposta é conferida campo a campo antes de salvar; fora do formato, nada é gravado.",
             },
             {
-                "question": "Gerar um conjunto novo para o mesmo material faz o que?",
+                "question": "Gerar um conjunto novo para o mesmo material faz o quê?",
                 "options": [
                     "Apaga o material",
                     "Cria uma segunda conta",
@@ -287,14 +287,14 @@ def _call_gemini(material):
             ) from error
         if error.code in {400, 401, 403}:
             raise StudyGenerationError(
-                "A chave da IA nao foi aceita pelo provedor. Confira a configuracao do servidor."
+                "A chave da IA não foi aceita pelo provedor. Confira a configuração do servidor."
             ) from error
         raise StudyGenerationError(
-            "A IA nao respondeu agora. Tente de novo em instantes."
+            "A IA não respondeu agora. Tente de novo em instantes."
         ) from error
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
         raise StudyGenerationError(
-            "Nao consegui falar com a IA agora. Tente de novo em instantes."
+            "Não consegui falar com a IA agora. Tente de novo em instantes."
         ) from error
 
     try:
