@@ -16,8 +16,8 @@ type StudyPageProps = {
 type StudyTab = 'resumo' | 'flashcards' | 'quiz'
 
 // Tela de estudo de um material: gera o conjunto com a IA e mostra
-// resumo, flashcards e quiz em abas. O quiz jogavel entra no
-// proximo processo; aqui as perguntas aparecem para leitura.
+// resumo, flashcards que viram no toque e quiz jogavel com correcao
+// explicada, tudo em abas.
 export function StudyPage({ materialId, onNavigate }: StudyPageProps) {
   const [material, setMaterial] = useState<Material | null>(null)
   const [study, setStudy] = useState<StudyState | null>(null)
@@ -27,6 +27,8 @@ export function StudyPage({ materialId, onNavigate }: StudyPageProps) {
   const [tab, setTab] = useState<StudyTab>('resumo')
   const [cardIndex, setCardIndex] = useState(0)
   const [cardFlipped, setCardFlipped] = useState(false)
+  // Resposta escolhida em cada pergunta do quiz; null e nao respondida.
+  const [quizAnswers, setQuizAnswers] = useState<(number | null)[]>([])
 
   useEffect(() => {
     let active = true
@@ -61,6 +63,7 @@ export function StudyPage({ materialId, onNavigate }: StudyPageProps) {
       setTab('resumo')
       setCardIndex(0)
       setCardFlipped(false)
+      setQuizAnswers([])
     } catch (generateError: unknown) {
       setError(
         generateError instanceof ApiError
@@ -248,18 +251,100 @@ export function StudyPage({ materialId, onNavigate }: StudyPageProps) {
 
                 {tab === 'quiz' && (
                   <div className="study-panel">
+                    <p className="quiz-progress" role="status">
+                      {quizAnswers.filter((answer) => answer !== null && answer !== undefined).length}{' '}
+                      de {studySet.quiz.length} respondidas
+                      {quizAnswers.length >= studySet.quiz.length &&
+                      quizAnswers.every((answer) => answer !== null)
+                        ? ` · você acertou ${studySet.quiz.filter((question, index) => quizAnswers[index] === question.correct_index).length} de ${studySet.quiz.length}`
+                        : ''}
+                    </p>
                     <ol className="quiz-list">
-                      {studySet.quiz.map((question, index) => (
-                        <li key={index} className="quiz-question">
-                          <h3>{question.question}</h3>
-                          <ul>
-                            {question.options.map((option) => (
-                              <li key={option}>{option}</li>
-                            ))}
-                          </ul>
-                        </li>
-                      ))}
+                      {studySet.quiz.map((question, questionIndex) => {
+                        const chosen = quizAnswers[questionIndex] ?? null
+                        const answered = chosen !== null
+                        return (
+                          <li key={questionIndex} className="quiz-question">
+                            <h3>{question.question}</h3>
+                            <div className="quiz-options">
+                              {question.options.map((option, optionIndex) => {
+                                const isCorrect =
+                                  optionIndex === question.correct_index
+                                const isChosen = optionIndex === chosen
+                                const className = !answered
+                                  ? 'quiz-option'
+                                  : isCorrect
+                                    ? 'quiz-option is-correct'
+                                    : isChosen
+                                      ? 'quiz-option is-wrong'
+                                      : 'quiz-option is-dimmed'
+                                return (
+                                  <button
+                                    key={option}
+                                    className={className}
+                                    type="button"
+                                    disabled={answered}
+                                    aria-pressed={isChosen}
+                                    onClick={() =>
+                                      setQuizAnswers((current) => {
+                                        const next = [...current]
+                                        next[questionIndex] = optionIndex
+                                        return next
+                                      })
+                                    }
+                                  >
+                                    <span>{option}</span>
+                                    {answered && isCorrect && (
+                                      <span className="quiz-mark">Correta</span>
+                                    )}
+                                    {answered && isChosen && !isCorrect && (
+                                      <span className="quiz-mark">Sua resposta</span>
+                                    )}
+                                  </button>
+                                )
+                              })}
+                            </div>
+                            {answered && (
+                              <p
+                                className={
+                                  chosen === question.correct_index
+                                    ? 'quiz-feedback is-correct'
+                                    : 'quiz-feedback is-wrong'
+                                }
+                                role="status"
+                              >
+                                {chosen === question.correct_index
+                                  ? 'Você acertou. '
+                                  : 'Não foi dessa vez. '}
+                                {question.explanation}
+                              </p>
+                            )}
+                          </li>
+                        )
+                      })}
                     </ol>
+                    {quizAnswers.length >= studySet.quiz.length &&
+                      quizAnswers.every((answer) => answer !== null) && (
+                        <div className="quiz-result">
+                          <p>
+                            Resultado: você acertou{' '}
+                            {
+                              studySet.quiz.filter(
+                                (question, index) =>
+                                  quizAnswers[index] === question.correct_index,
+                              ).length
+                            }{' '}
+                            de {studySet.quiz.length} perguntas.
+                          </p>
+                          <button
+                            className="button button-secondary"
+                            type="button"
+                            onClick={() => setQuizAnswers([])}
+                          >
+                            Refazer o quiz
+                          </button>
+                        </div>
+                      )}
                   </div>
                 )}
               </>
